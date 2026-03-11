@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budgetly — Med Fidelity Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ─── GLOBAL GRAYSCALE PALETTE ─── */
+:root {
+  --g0:  #FFFFFF;
+  --g1:  #F7F7F7;
+  --g2:  #EFEFEF;
+  --g3:  #E0E0E0;
+  --g4:  #C8C8C8;
+  --g5:  #A0A0A0;
+  --g6:  #707070;
+  --g7:  #404040;
+  --g8:  #1E1E1E;
+  --g9:  #0A0A0A;
+  /* semantic */
+  --bg:        #F2F2F2;
+  --surface:   #FFFFFF;
+  --border:    #DCDCDC;
+  --border-md: #C0C0C0;
+  --text-pri:  #111111;
+  --text-sec:  #555555;
+  --text-dis:  #AAAAAA;
+  --fill-dark: #1E1E1E;
+  --fill-med:  #404040;
+  --fill-light:#E8E8E8;
+  --fill-xlt:  #F4F4F4;
+  /* spacing 8px grid */
+  --sp1: 4px; --sp2: 8px; --sp3: 12px; --sp4: 16px;
+  --sp5: 20px; --sp6: 24px; --sp8: 32px;
+  /* radius */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px;
+  /* type scale */
+  --t-xs: 10px; --t-sm: 12px; --t-md: 14px;
+  --t-lg: 16px; --t-xl: 20px; --t-2xl: 24px; --t-3xl: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-pri);
+  font-size: var(--t-md);
+  line-height: 1.5;
+  padding: 48px 40px 120px;
+}
+
+/* ─── PAGE HEADER ─── */
+.doc-header {
+  max-width: 1100px;
+  margin: 0 auto 64px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--g8);
+}
+.doc-header-left h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--g9);
+  line-height: 1;
+}
+.doc-header-left p {
+  margin-top: 8px;
+  font-size: var(--t-sm);
+  color: var(--text-sec);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.5px;
+}
+.doc-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dis);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ─── SCREEN BLOCK ─── */
+.screen-block {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+}
+.screen-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.screen-index {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dis);
+  letter-spacing: 2px;
+}
+.screen-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--g9);
+  letter-spacing: -0.3px;
+}
+.screen-desc {
+  font-size: var(--t-sm);
+  color: var(--text-sec);
+  margin-left: auto;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ─── PHONES ROW ─── */
+.phones-row {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.phone-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.phone-col-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dis);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+/* ─── PHONE SHELL ─── */
+.phone {
+  width: 320px;
+  background: var(--g8);
+  border-radius: 44px;
+  padding: 10px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 24px 64px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  position: relative;
+  flex-shrink: 0;
+}
+.phone-screen {
+  background: var(--g0);
+  border-radius: 34px;
+  overflow: hidden;
+  height: 640px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+/* Dynamic island */
+.dynamic-island {
+  position: absolute;
+  top: 10px; left: 50%; transform: translateX(-50%);
+  width: 100px; height: 28px;
+  background: var(--g8);
+  border-radius: 20px;
+  z-index: 20;
+}
+
+/* ─── PHONE INTERNALS ─── */
+.ph-status {
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 20px 8px;
+  flex-shrink: 0;
+}
+.ph-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--g9);
+}
+.ph-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--g9);
+  font-family: 'DM Mono', monospace;
+}
+.ph-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.ph-body::-webkit-scrollbar { display: none; }
+
+/* ─── NAVIGATION BAR ─── */
+.ph-topbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px 10px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--g0);
+  flex-shrink: 0;
+}
+.ph-topbar-back {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.ph-topbar-back svg { width: 16px; height: 16px; stroke: var(--g7); fill: none; stroke-width: 2; stroke-linecap: round; }
+.ph-topbar-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-pri);
+  flex: 1;
+}
+.ph-topbar-action {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--g7);
+  font-family: 'DM Sans', sans-serif;
+}
+.ph-topbar-icon {
+  width: 32px; height: 32px;
+  background: var(--fill-xlt);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ─── BOTTOM NAV ─── */
+.ph-bottomnav {
+  display: flex;
+  align-items: center;
+  padding: 8px 4px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--g0);
+  flex-shrink: 0;
+}
+.bni {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.bni-icon {
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+.bni-icon svg { width: 20px; height: 20px; stroke: var(--g5); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bni.active .bni-icon svg { stroke: var(--g9); }
+.bni-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  color: var(--g5);
+}
+.bni.active .bni-label { color: var(--g9); font-weight: 600; }
+.bni-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--g8); }
+
+/* ─── SCROLL CONTENT PADDING ─── */
+.ph-scroll { padding: 16px; }
+
+/* ─── COMPONENTS ─── */
+
+/* Card */
+.card {
+  background: var(--g0);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.card-dark {
+  background: var(--g8);
+  border: none;
+  border-radius: var(--r-lg);
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.card-sm {
+  border-radius: var(--r-md);
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.card-xs {
+  border-radius: var(--r-sm);
+  padding: 10px;
+  margin-bottom: 6px;
+}
+
+/* Typography */
+.t-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dis);
+  margin-bottom: 4px;
+}
+.t-label.dark { color: rgba(255,255,255,0.4); }
+
+.t-heading {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  color: var(--text-pri);
+}
+.t-h1 { font-size: var(--t-3xl); letter-spacing: -1px; line-height: 1.1; }
+.t-h2 { font-size: var(--t-2xl); letter-spacing: -0.5px; }
+.t-h3 { font-size: var(--t-xl); }
+.t-h4 { font-size: var(--t-lg); }
+
+.t-body { font-size: var(--t-md); color: var(--text-pri); }
+.t-small { font-size: var(--t-sm); color: var(--text-sec); }
+.t-xs { font-size: var(--t-xs); color: var(--text-dis); font-family: 'DM Mono', monospace; }
+.t-mono { font-family: 'DM Mono', monospace; }
+.t-white { color: var(--g0); }
+.t-white-60 { color: rgba(255,255,255,0.6); }
+.t-white-40 { color: rgba(255,255,255,0.4); }
+
+/* Row utilities */
+.row { display: flex; align-items: center; }
+.row-sb { display: flex; align-items: center; justify-content: space-between; }
+.row-start { display: flex; align-items: flex-start; }
+.col { display: flex; flex-direction: column; }
+.gap-4 { gap: 4px; } .gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; } .gap-16 { gap: 16px; }
+.flex-1 { flex: 1; }
+.mb-4 { margin-bottom: 4px; } .mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; } .mb-16 { margin-bottom: 16px; }
+.mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; }
+.center { text-align: center; }
+
+/* Section title */
+.sec-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dis);
+  margin: 12px 0 8px;
+}
+
+/* Button */
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%;
+  height: 48px;
+  border-radius: var(--r-md);
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--t-md);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  margin-bottom: 8px;
+  gap: 6px;
+}
+.btn-primary { background: var(--g8); color: var(--g0); }
+.btn-secondary {
+  background: transparent;
+  color: var(--g7);
+  border: 1.5px solid var(--border-md);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-sec);
+  border: 1px solid var(--border);
+}
+.btn-sm {
+  height: 36px;
+  font-size: var(--t-sm);
+  border-radius: var(--r-sm);
+  padding: 0 14px;
+  width: auto;
+  display: inline-flex;
+}
+.btn-icon {
+  width: 36px; height: 36px;
+  background: var(--fill-xlt);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+}
+.btn-icon svg { width: 16px; height: 16px; stroke: var(--g6); fill: none; stroke-width: 1.5; }
+
+/* Input */
+.input-group { margin-bottom: 12px; }
+.input-label {
+  font-size: var(--t-xs);
+  font-family: 'DM Mono', monospace;
+  color: var(--text-sec);
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+  display: block;
+}
+.input-field {
+  width: 100%;
+  height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--t-md);
+  color: var(--text-pri);
+  background: var(--g0);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.input-field.focused { border-color: var(--g7); box-shadow: 0 0 0 3px rgba(0,0,0,0.06); }
+.input-field.filled { border-color: var(--g4); }
+.input-cursor { display: inline-block; width: 1.5px; height: 16px; background: var(--g8); margin-left: 1px; animation: blink 1s step-end infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+.input-icon { color: var(--text-dis); font-size: var(--t-sm); }
+
+/* Chip / Badge */
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 3px 8px;
+  border-radius: 100px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.chip-dark { background: var(--g8); color: var(--g0); }
+.chip-outline { background: transparent; border: 1px solid var(--border-md); color: var(--text-sec); }
+.chip-fill { background: var(--fill-light); color: var(--g6); }
+.chip-warning { background: var(--g3); color: var(--g7); }
+
+/* Progress bar */
+.progress { margin-bottom: 10px; }
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.progress-track { height: 5px; background: var(--g3); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: var(--g7); }
+.progress-fill.warn { background: var(--g6); }
+.progress-fill.ok { background: var(--g8); }
+
+/* Avatar / Logo placeholder */
+.avatar { border-radius: 50%; background: var(--g3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.logo-sq { border-radius: var(--r-sm); background: var(--g3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+
+/* List item */
+.list-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.list-item:last-child { border-bottom: none; padding-bottom: 0; }
+.list-info { flex: 1; min-width: 0; }
+.list-title { font-size: var(--t-sm); font-weight: 600; color: var(--text-pri); }
+.list-sub { font-size: var(--t-xs); color: var(--text-dis); font-family: 'DM Mono', monospace; }
+.list-right { text-align: right; flex-shrink: 0; }
+.list-amount { font-family: 'Syne', sans-serif; font-size: var(--t-sm); font-weight: 700; }
+.list-amount.out { color: var(--g7); }
+.list-amount.in { color: var(--g5); }
+
+/* Score ring */
+.score-ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.score-ring {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 10px solid var(--g3);
+  border-top-color: var(--g8);
+  border-right-color: var(--g7);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.score-ring-inner { text-align: center; }
+.score-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--g9); }
+.score-max { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dis); }
+
+/* Factor bar row */
+.factor {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+.factor-label { font-size: var(--t-xs); color: var(--text-sec); width: 90px; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+.factor-bar { flex: 1; height: 4px; background: var(--g3); border-radius: 2px; overflow: hidden; }
+.factor-bar-fill { height: 100%; background: var(--g7); border-radius: 2px; }
+.factor-score { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-sec); width: 24px; text-align: right; flex-shrink: 0; }
+
+/* OTP */
+.otp-row { display: flex; justify-content: center; gap: 8px; margin: 16px 0; }
+.otp-box {
+  width: 40px; height: 48px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700;
+  color: var(--text-pri);
+}
+.otp-box.filled { border-color: var(--g7); background: var(--fill-xlt); }
+.otp-box.active { border-color: var(--g8); border-width: 2px; box-shadow: 0 0 0 3px rgba(0,0,0,0.08); }
+
+/* Toggle */
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-info { flex: 1; }
+.toggle-track {
+  width: 40px; height: 22px;
+  border-radius: 11px;
+  background: var(--g8);
+  position: relative; flex-shrink: 0;
+  transition: background 0.2s;
+}
+.toggle-track::after {
+  content: ''; position: absolute;
+  right: 3px; top: 3px;
+  width: 16px; height: 16px;
+  border-radius: 50%; background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.toggle-track.off { background: var(--g3); }
+.toggle-track.off::after { left: 3px; right: auto; }
+
+/* Category grid */
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+.cat-item {
+  aspect-ratio: 1;
+  background: var(--fill-xlt);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px; cursor: pointer;
+}
+.cat-item.selected {
+  background: var(--g8);
+  border-color: var(--g8);
+}
+.cat-item svg { width: 20px; height: 20px; stroke: var(--g5); fill: none; stroke-width: 1.5; }
+.cat-item.selected svg { stroke: var(--g0); }
+.cat-name { font-size: 8px; font-family: 'DM Mono', monospace; color: var(--text-dis); }
+.cat-item.selected .cat-name { color: rgba(255,255,255,0.7); }
+
+/* Amount input */
+.amount-display { text-align: center; padding: 20px 16px 16px; }
+.amount-currency { font-family: 'DM Mono', monospace; font-size: var(--t-sm); color: var(--text-dis); margin-bottom: 4px; }
+.amount-value { font-family: 'Syne', sans-serif; font-size: 44px; font-weight: 800; color: var(--g9); letter-spacing: -2px; }
+.amount-hint { font-size: var(--t-xs); color: var(--text-dis); margin-top: 6px; font-family: 'DM Mono', monospace; }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 4px 0 12px; }
+
+/* Tip card */
+.tip-card {
+  background: var(--fill-xlt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--g7);
+  border-radius: var(--r-md);
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.tip-card-title { font-size: var(--t-sm); font-weight: 600; color: var(--text-pri); margin-bottom: 3px; }
+.tip-card-sub { font-size: var(--t-xs); color: var(--text-sec); }
+.tip-card-action { font-size: var(--t-xs); font-weight: 600; color: var(--g7); margin-top: 6px; display: flex; align-items: center; gap: 3px; }
+
+/* Alert card */
+.alert-card {
+  background: var(--g2);
+  border: 1px solid var(--g3);
+  border-left: 4px solid var(--g7);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+/* Wallet item */
+.wallet-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px;
+  background: var(--g0);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.wallet-item.selected { border-color: var(--g7); background: var(--fill-xlt); }
+.wallet-logo { width: 40px; height: 40px; border-radius: var(--r-md); background: var(--g3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.wallet-logo svg { width: 20px; height: 20px; stroke: var(--g6); fill: none; stroke-width: 1.5; }
+.wallet-info { flex: 1; }
+.wallet-name { font-size: var(--t-md); font-weight: 600; color: var(--text-pri); }
+.wallet-desc { font-size: var(--t-xs); color: var(--text-dis); font-family: 'DM Mono', monospace; }
+
+/* Sub item */
+.sub-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px;
+  background: var(--g0);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  margin-bottom: 6px;
+}
+.sub-item.detected { background: var(--g2); border-style: dashed; border-color: var(--g4); }
+.sub-logo { width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--g3); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.sub-logo svg { width: 16px; height: 16px; stroke: var(--g5); fill: none; stroke-width: 1.5; }
+.sub-name { font-size: var(--t-sm); font-weight: 600; color: var(--text-pri); }
+.sub-date { font-size: 9px; color: var(--text-dis); font-family: 'DM Mono', monospace; }
+.sub-amount { font-family: 'Syne', sans-serif; font-size: var(--t-sm); font-weight: 700; color: var(--text-pri); flex-shrink: 0; }
+
+/* Goal item */
+.goal-item {
+  background: var(--g0);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  margin-bottom: 8px;
+}
+.goal-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.goal-icon { width: 28px; height: 28px; background: var(--fill-light); border-radius: var(--r-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.goal-icon svg { width: 14px; height: 14px; stroke: var(--g6); fill: none; stroke-width: 1.5; }
+.goal-meta { flex: 1; }
+.goal-name { font-size: var(--t-sm); font-weight: 600; }
+.goal-amounts { font-size: 9px; color: var(--text-dis); font-family: 'DM Mono', monospace; }
+.goal-pct { font-family: 'Syne', sans-serif; font-size: var(--t-sm); font-weight: 700; }
+
+/* Privacy box */
+.privacy-box {
+  background: var(--fill-xlt);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.privacy-row { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 4px; font-size: var(--t-xs); }
+.privacy-row svg { width: 12px; height: 12px; flex-shrink: 0; margin-top: 1px; }
+.privacy-row.yes svg { stroke: var(--g7); }
+.privacy-row.no svg { stroke: var(--g4); }
+
+/* Onboarding splash */
+.splash-icon {
+  width: 80px; height: 80px;
+  background: var(--g8);
+  border-radius: var(--r-xl);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.splash-icon svg { width: 40px; height: 40px; stroke: var(--g0); fill: none; stroke-width: 1.5; }
+
+/* Carousel dots */
+.dots { display: flex; justify-content: center; gap: 5px; margin: 12px 0; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--g3); }
+.dot.active { width: 20px; border-radius: 3px; background: var(--g7); }
+
+/* Notification dot */
+.notif-badge {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--g7); display: inline-block;
+  position: absolute; top: -2px; right: -2px;
+  border: 1.5px solid var(--g0);
+}
+
+/* SVG Icons inline */
+.ic { display: inline-flex; align-items: center; justify-content: center; }
+
+/* ─── ANNOTATIONS ─── */
+.annotations {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--g9);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.ann {
+  display: flex; gap: 8px; align-items: flex-start;
+  max-width: 260px;
+}
+.ann-num {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--g0); color: var(--g9);
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.ann-text { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.5; font-family: 'DM Mono', monospace; }
+.ann-text b { color: rgba(255,255,255,0.9); }
+
+/* ─── SEPARATOR ─── */
+.section-sep {
+  max-width: 1100px;
+  margin: 0 auto 48px;
+  height: 1px;
+  background: var(--g3);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="doc-header">
+  <div class="doc-header-left">
+    <h1>Budgetly</h1>
+    <p>MED FIDELITY WIREFRAMES · ROLE 6 · MOBILE · 8 SCREENS · GRAYSCALE</p>
+  </div>
+  <div class="doc-meta">
+    <span>UX TEAM · 2025</span>
+    <span>EGYPT & MENA</span>
+    <span>375 × 812 PT</span>
+    <span>8PX GRID</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 01 — HOME DASHBOARD
+══════════════════════════════════════════ -->
+<div class="screen-block">
+  <div class="screen-label">
+    <span class="screen-index">SCREEN 01 / 08</span>
+    <span class="screen-name">Home Dashboard</span>
+    <span class="screen-desc">Main hub · Balance · Health Score · Alert banner · Transactions</span>
+  </div>
+  <div class="phones-row">
+
+    <!-- Default state -->
+    <div class="phone-col">
+      <span class="phone-col-label">Default state</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status">
+            <span class="ph-time">9:41</span>
+            <div class="ph-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none"><rect x="0" y="3" width="3" height="8" rx="1" fill="#111"/><rect x="4" y="2" width="3" height="9" rx="1" fill="#111"/><rect x="8" y="0" width="3" height="11" rx="1" fill="#111"/><rect x="12" y="0" width="3" height="11" rx="1" fill="#ddd"/></svg>
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M8 2.5C9.8 2.5 11.4 3.2 12.6 4.3L14 2.9C12.4 1.4 10.3 0.5 8 0.5C5.7 0.5 3.6 1.4 2 2.9L3.4 4.3C4.6 3.2 6.2 2.5 8 2.5Z" fill="#111"/><path d="M8 5.5C9.1 5.5 10.1 5.9 10.8 6.6L12.2 5.2C11.1 4.2 9.6 3.5 8 3.5C6.4 3.5 4.9 4.2 3.8 5.2L5.2 6.6C5.9 5.9 6.9 5.5 8 5.5Z" fill="#111"/><circle cx="8" cy="9" r="1.5" fill="#111"/></svg>
+              <span style="font-size:12px;font-weight:600;">100%</span>
+            </div>
+          </div>
+
+          <!-- Greeting -->
+          <div style="padding: 4px 16px 12px; display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div class="t-xs mb-4">WEDNESDAY, MARCH 11</div>
+              <div class="t-heading t-h4">Good morning, Hisham</div>
+            </div>
+            <div style="position:relative;">
+              <div class="ph-topbar-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <span class="notif-badge"></span>
+            </div>
+          </div>
+
+          <div class="ph-body">
+            <div class="ph-scroll" style="padding-top:0;">
+
+              <!-- Balance card -->
+              <div class="card-dark" style="padding:20px;">
+                <div class="t-label dark mb-8">TOTAL BALANCE</div>
+                <div style="font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:white;letter-spacing:-1px;line-height:1;">12,450<span style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.5);margin-left:6px;">EGP</span></div>
+                <div style="height:1px;background:rgba(255,255,255,0.1);margin:14px 0;"></div>
+                <div class="row gap-16">
+                  <div>
+                    <div class="t-label dark">INCOME</div>
+                    <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,0.85);">+18,000</div>
+                  </div>
+                  <div>
+                    <div class="t-label dark">EXPENSES</div>
+                    <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,0.85);">−5,550</div>
+                  </div>
+                  <div style="margin-left:auto;">
+                    <div class="t-label dark">SAVED</div>
+                    <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,0.85);">+12,450</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 48h Alert -->
+              <div class="alert-card">
+                <div class="row-sb mb-8">
+                  <div class="row gap-8">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span style="font-size:11px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:0.5px;">48H ALERT</span>
+                  </div>
+                  <span class="chip chip-dark" style="font-size:9px;">47h 23m</span>
+                </div>
+                <div class="t-heading t-h4 mb-4">Netflix · 150 EGP</div>
+                <div class="t-xs mb-12">Subscription renewal · March 13, 2025</div>
+                <div class="row gap-8">
+                  <button class="btn btn-primary btn-sm" style="flex:1;height:34px;">Manage</button>
+                  <button class="btn btn-secondary btn-sm" style="flex:1;height:34px;">Snooze</button>
+                  <button class="btn btn-ghost btn-sm" style="height:34px;">Dismiss</button>
+                </div>
+              </div>
+
+              <!-- Health Score -->
+              <div class="card" style="padding:14px;">
+                <div class="row-sb mb-12">
+                  <div>
+                    <div class="sec-title" style="margin:0 0 2px;">FINANCIAL HEALTH</div>
+                    <span class="chip chip-fill">Good · +6 pts</span>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1;">74</div>
+                    <div class="t-xs">/100</div>
+                  </div>
+                </div>
+                <div class="progress mb-4">
+                  <div class="progress-header"><span class="t-xs">Spending Control</span><span class="t-xs">80</span></div>
+                  <div class="progress-track"><div class="progress-fill ok" style="width:80%"></div></div>
+                </div>
+                <div class="progress mb-4">
+                  <div class="progress-header"><span class="t-xs">Subscriptions</span><span class="t-xs">65</span></div>
+                  <div class="progress-track"><div class="progress-fill warn" style="width:65%"></div></div>
+                </div>
+                <div class="progress">
+                  <div class="progress-header"><span class="t-xs">Budget Goals</span><span class="t-xs">62</span></div>
+                  <div class="progress-track"><div class="progress-fill warn" style="width:62%"></div></div>
+                </div>
+              </div>
+
+              <!-- Transactions -->
+              <div class="sec-title">RECENT TRANSACTIONS</div>
+              <div class="card" style="padding:12px;">
+                <div class="list-item">
+                  <div class="logo-sq" style="width:32px;height:32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
+                  <div class="list-info"><div class="list-title">Carrefour</div><div class="list-sub">Groceries · Today</div></div>
+                  <div class="list-right"><div class="list-amount out">−320 EGP</div></div>
+                </div>
+                <div class="list-item">
+                  <div class="logo-sq" style="width:32px;height:32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+                  <div class="list-info"><div class="list-title">Uber</div><div class="list-sub">Transport · Yesterday</div></div>
+                  <div class="list-right"><div class="list-amount out">−85 EGP</div></div>
+                </div>
+                <div class="list-item">
+                  <div class="logo-sq" style="width:32px;height:32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+                  <div class="list-info"><div class="list-title">Salary</div><div class="list-sub">Income · Mar 1</div></div>
+                  <div class="list-right"><div class="list-amount in">+18,000 EGP</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ph-bottomnav">
+            <div class="bni active">
+              <div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+              <span class="bni-label">Home</span>
+              <span class="bni-dot"></span>
+            </div>
+            <div class="bni">
+              <div class="bni-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+              <span class="bni-label">Expenses</span>
+            </div>
+            <div class="bni" style="position:relative;">
+              <div class="bni-icon" style="position:relative;"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-badge" style="width:6px;height:6px;top:-1px;right:-1px;"></span></div>
+              <span class="bni-label">Alerts</span>
+            </div>
+            <div class="bni">
+              <div class="bni-icon"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+              <span class="bni-label">Subs</span>
+            </div>
+            <div class="bni">
+              <div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <span class="bni-label">Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty / new user state -->
+    <div class="phone-col">
+      <span class="phone-col-label">New user state</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status">
+            <span class="ph-time">9:41</span>
+            <div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div>
+          </div>
+          <div style="padding:4px 16px 12px;display:flex;align-items:center;justify-content:space-between;">
+            <div><div class="t-xs mb-4">WEDNESDAY, MARCH 11</div><div class="t-heading t-h4">Welcome, Hisham</div></div>
+            <div class="ph-topbar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll" style="padding-top:0;">
+              <!-- Empty balance -->
+              <div class="card-dark" style="padding:20px;">
+                <div class="t-label dark mb-8">TOTAL BALANCE</div>
+                <div style="font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:white;letter-spacing:-1px;">0 <span style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.4);">EGP</span></div>
+                <div style="height:1px;background:rgba(255,255,255,0.1);margin:14px 0;"></div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;">Link a wallet to start tracking</div>
+              </div>
+              <!-- Onboarding checklist -->
+              <div class="card">
+                <div class="t-heading t-h4 mb-4">Get started</div>
+                <div class="t-small mb-12">Complete these steps to unlock all features</div>
+                <div class="toggle-row" style="padding:10px 0;">
+                  <div class="toggle-info">
+                    <div style="font-size:12px;font-weight:600;">Link your wallet</div>
+                    <div class="t-xs">InstaPay or Vodafone Cash</div>
+                  </div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="toggle-row" style="padding:10px 0;">
+                  <div class="toggle-info">
+                    <div style="font-size:12px;font-weight:600;">Set a budget goal</div>
+                    <div class="t-xs">Monthly spending limit</div>
+                  </div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="toggle-row" style="padding:10px 0;border:none;">
+                  <div class="toggle-info">
+                    <div style="font-size:12px;font-weight:600;">Enable notifications</div>
+                    <div class="t-xs">Get 48h alerts</div>
+                  </div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+              </div>
+              <button class="btn btn-primary">Link Wallet Now</button>
+              <button class="btn btn-ghost">Add Expense Manually</button>
+            </div>
+          </div>
+          <div class="ph-bottomnav">
+            <div class="bni active"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="bni-label">Home</span><span class="bni-dot"></span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><span class="bni-label">Expenses</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><span class="bni-label">Alerts</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div><span class="bni-label">Subs</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span class="bni-label">Profile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotations">
+    <div class="ann"><div class="ann-num">1</div><div class="ann-text"><b>Balance card:</b> dark background = maximum visual weight. First thing eye lands on.</div></div>
+    <div class="ann"><div class="ann-num">2</div><div class="ann-text"><b>48h Alert</b> is always above fold — hero feature never buried below scroll.</div></div>
+    <div class="ann"><div class="ann-num">3</div><div class="ann-text"><b>Empty state</b> shows onboarding checklist instead of blank screen — guides new users immediately.</div></div>
+    <div class="ann"><div class="ann-num">4</div><div class="ann-text"><b>Health Score</b> shown as number + mini progress bars — scannable at a glance.</div></div>
+  </div>
+</div>
+<div class="section-sep"></div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 02 — ONBOARDING + OTP
+══════════════════════════════════════════ -->
+<div class="screen-block">
+  <div class="screen-label">
+    <span class="screen-index">SCREEN 02 / 08</span>
+    <span class="screen-name">Onboarding + OTP</span>
+    <span class="screen-desc">Sign Up · Verification · Feature intro</span>
+  </div>
+  <div class="phones-row">
+
+    <!-- Sign up -->
+    <div class="phone-col">
+      <span class="phone-col-label">Sign Up</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <div class="center" style="padding:24px 0 28px;">
+                <div class="splash-icon" style="width:64px;height:64px;border-radius:16px;">
+                  <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="t-heading t-h3 mt-8">Create account</div>
+                <div class="t-small mt-4">Your financial journey starts here</div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">FULL NAME</label>
+                <div class="input-field filled">Hisham Diab</div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">EMAIL ADDRESS</label>
+                <div class="input-field focused">hisham@email.com<span class="input-cursor"></span></div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">PASSWORD</label>
+                <div class="input-field" style="justify-content:space-between;">
+                  <span style="letter-spacing:3px;font-size:16px;">••••••••</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">CONFIRM PASSWORD</label>
+                <div class="input-field"><span style="letter-spacing:3px;font-size:16px;">••••••••</span></div>
+              </div>
+              <button class="btn btn-primary" style="margin-top:4px;">Create Account</button>
+              <div style="display:flex;align-items:center;gap:10px;margin:12px 0;">
+                <div style="flex:1;height:1px;background:var(--border);"></div>
+                <span class="t-xs">or continue with</span>
+                <div style="flex:1;height:1px;background:var(--border);"></div>
+              </div>
+              <button class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#777"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#555"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#666"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#888"/></svg>
+                Google
+              </button>
+              <div class="center mt-8"><span class="t-small">Already have an account? </span><span class="t-small" style="font-weight:600;color:var(--g7);">Sign In</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTP -->
+    <div class="phone-col">
+      <span class="phone-col-label">OTP Verification</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+            <div class="ph-topbar-title">Verify Phone</div>
+            <div style="width:32px;"></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll center">
+              <div style="padding:28px 0 20px;">
+                <div style="width:64px;height:64px;background:var(--fill-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <div class="t-heading t-h3 mb-8">Enter the code</div>
+                <div class="t-small" style="max-width:200px;margin:0 auto;color:var(--text-sec);">We sent a 6-digit code to <strong>+20 ●●● ●●● 123</strong></div>
+              </div>
+
+              <div class="otp-row">
+                <div class="otp-box filled">3</div>
+                <div class="otp-box filled">7</div>
+                <div class="otp-box active"><span class="input-cursor"></span></div>
+                <div class="otp-box"></div>
+                <div class="otp-box"></div>
+                <div class="otp-box"></div>
+              </div>
+
+              <div class="t-xs" style="margin:8px 0 20px;">Resend code in <strong style="color:var(--g7);">00:42</strong></div>
+
+              <button class="btn btn-primary" style="max-width:260px;margin:0 auto 8px;">Verify Code</button>
+              <div class="t-small">Didn't receive it? <span style="font-weight:600;color:var(--g7);">Resend</span></div>
+
+              <div style="margin-top:20px;background:var(--fill-xlt);border:1px solid var(--border);border-radius:var(--r-md);padding:12px;text-align:left;max-width:260px;margin-left:auto;margin-right:auto;">
+                <div class="row gap-8 mb-4">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span class="t-xs" style="color:var(--text-sec);">Code expires in 5 minutes. Max 3 resend attempts.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature slide -->
+    <div class="phone-col">
+      <span class="phone-col-label">Feature Intro Carousel</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-body">
+            <div class="ph-scroll center" style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:24px 20px;">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <div style="width:96px;height:96px;background:var(--g8);border-radius:24px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="t-heading t-h3 mb-12" style="max-width:220px;">Know before money leaves</div>
+                <div class="t-small" style="max-width:220px;color:var(--text-sec);line-height:1.6;">Budgetly warns you <strong>48 hours</strong> before any deduction — giving you full control over your finances.</div>
+              </div>
+              <div>
+                <div class="dots mb-16"><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+                <button class="btn btn-primary">Continue</button>
+                <button class="btn btn-ghost" style="margin-bottom:0;">Skip intro</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="annotations">
+    <div class="ann"><div class="ann-num">1</div><div class="ann-text"><b>OTP boxes:</b> auto-advance on each digit. Filled = dark border. Active = double border + glow.</div></div>
+    <div class="ann"><div class="ann-num">2</div><div class="ann-text"><b>Carousel:</b> 3 slides — 48h Alerts, Health Score, MENA Wallets. Skip always available.</div></div>
+    <div class="ann"><div class="ann-num">3</div><div class="ann-text"><b>Sign Up form:</b> focused field has stronger border + shadow. Inline validation on blur.</div></div>
+  </div>
+</div>
+<div class="section-sep"></div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 03 — 48-HOUR ALERT
+══════════════════════════════════════════ -->
+<div class="screen-block">
+  <div class="screen-label">
+    <span class="screen-index">SCREEN 03 / 08</span>
+    <span class="screen-name">48-Hour Alert</span>
+    <span class="screen-desc">Alert inbox · Detail view · 3 action paths</span>
+  </div>
+  <div class="phones-row">
+
+    <!-- Alert list -->
+    <div class="phone-col">
+      <span class="phone-col-label">Alerts Inbox</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-title">Alerts</div>
+            <div class="row gap-8">
+              <span class="chip chip-dark">3 pending</span>
+            </div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <div class="sec-title" style="margin-top:0;">UPCOMING</div>
+              <!-- Alert item 1 (urgent) -->
+              <div style="background:var(--g2);border:1px solid var(--g3);border-left:4px solid var(--g8);border-radius:var(--r-lg);padding:14px;margin-bottom:8px;">
+                <div class="row-sb mb-8">
+                  <div class="row gap-8">
+                    <div class="logo-sq" style="width:32px;height:32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+                    <div><div class="list-title">Netflix</div><div class="list-sub">150 EGP · Subscription</div></div>
+                  </div>
+                  <span class="chip chip-dark">47h</span>
+                </div>
+                <div class="progress-track" style="margin-bottom:8px;"><div style="height:5px;width:92%;background:var(--g7);border-radius:3px;"></div></div>
+                <div class="row gap-8">
+                  <button class="btn btn-primary btn-sm" style="flex:1;height:32px;font-size:11px;">Manage</button>
+                  <button class="btn btn-secondary btn-sm" style="height:32px;font-size:11px;">Snooze</button>
+                </div>
+              </div>
+              <!-- Alert item 2 -->
+              <div class="card card-sm" style="margin-bottom:8px;">
+                <div class="row-sb">
+                  <div class="row gap-8">
+                    <div class="logo-sq" style="width:32px;height:32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+                    <div><div class="list-title">Spotify</div><div class="list-sub">69 EGP · 3 days</div></div>
+                  </div>
+                  <span class="chip chip-outline">3d</span>
+                </div>
+              </div>
+              <!-- Alert item 3 -->
+              <div class="card card-sm" style="margin-bottom:16px;">
+                <div class="row-sb">
+                  <div class="row gap-8">
+                    <div class="logo-sq" style="width:32px;height:32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                    <div><div class="list-title">Canva Pro</div><div class="list-sub">120 EGP · 5 days</div></div>
+                  </div>
+                  <span class="chip chip-outline">5d</span>
+                </div>
+              </div>
+              <div class="sec-title">HISTORY</div>
+              <div class="card card-sm" style="opacity:0.5;">
+                <div class="row-sb">
+                  <div class="row gap-8">
+                    <div class="logo-sq" style="width:28px;height:28px;"></div>
+                    <div><div class="list-title">Netflix — Dismissed</div><div class="list-sub">Feb 13, 2025</div></div>
+                  </div>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ph-bottomnav">
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="bni-label">Home</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><span class="bni-label">Expenses</span></div>
+            <div class="bni active"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><span class="bni-label">Alerts</span><span class="bni-dot"></span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div><span class="bni-label">Subs</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span class="bni-label">Profile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Detail -->
+    <div class="phone-col">
+      <span class="phone-col-label">Alert Detail</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+            <div class="ph-topbar-title">Alert Detail</div>
+            <div style="width:32px;"></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <!-- Hero card -->
+              <div class="card-dark" style="text-align:center;padding:24px 16px;">
+                <div class="t-label dark mb-8">SUBSCRIPTION RENEWAL</div>
+                <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:white;margin-bottom:4px;">Netflix</div>
+                <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:white;letter-spacing:-1.5px;line-height:1;">150</div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;font-family:'DM Mono',monospace;">EGP</div>
+                <div style="background:rgba(255,255,255,0.1);border-radius:var(--r-md);padding:10px;margin-bottom:4px;">
+                  <div class="t-label dark" style="margin-bottom:4px;">DEDUCTS IN</div>
+                  <div style="font-family:'DM Mono',monospace;font-size:22px;font-weight:500;color:white;letter-spacing:2px;">47:23:11</div>
+                </div>
+                <div style="font-size:10px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;margin-top:8px;">March 13, 2025 · 11:00 AM</div>
+              </div>
+
+              <!-- Charge history -->
+              <div class="sec-title">CHARGE HISTORY</div>
+              <div class="card" style="padding:10px;">
+                <div class="list-item"><div class="list-info"><div class="list-title">Feb 13, 2025</div></div><div class="list-amount out" style="font-size:12px;">−150 EGP</div></div>
+                <div class="list-item"><div class="list-info"><div class="list-title">Jan 13, 2025</div></div><div class="list-amount out" style="font-size:12px;">−150 EGP</div></div>
+                <div class="list-item" style="border:none;"><div class="list-info"><div class="list-title">Dec 13, 2024</div></div><div class="list-amount out" style="font-size:12px;">−150 EGP</div></div>
+              </div>
+              <div style="background:var(--fill-xlt);border:1px solid var(--border);border-radius:var(--r-md);padding:10px;margin-bottom:12px;font-size:10px;color:var(--text-sec);font-family:'DM Mono',monospace;line-height:1.6;">
+                Total paid last 12 months: <strong style="color:var(--text-pri);">1,800 EGP</strong>
+              </div>
+
+              <!-- Actions -->
+              <button class="btn btn-primary">Manage Subscription</button>
+              <button class="btn btn-secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Snooze Alert
+              </button>
+              <button class="btn btn-ghost">Dismiss</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snooze modal -->
+    <div class="phone-col">
+      <span class="phone-col-label">Snooze Picker</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <!-- Blurred background hint -->
+          <div style="flex:1;padding:16px;opacity:0.25;pointer-events:none;">
+            <div class="card-dark" style="height:120px;"></div>
+            <div class="card" style="height:60px;margin-top:8px;"></div>
+          </div>
+          <!-- Bottom sheet -->
+          <div style="background:var(--g0);border-radius:20px 20px 0 0;padding:20px 16px 32px;border-top:1px solid var(--border);box-shadow:0 -8px 32px rgba(0,0,0,0.12);">
+            <div style="width:36px;height:4px;background:var(--g3);border-radius:2px;margin:0 auto 20px;"></div>
+            <div class="t-heading t-h4 mb-4">Snooze Alert</div>
+            <div class="t-small mb-16" style="color:var(--text-sec);">You'll be reminded again in:</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+              <div style="border:2px solid var(--g8);border-radius:var(--r-md);padding:16px;text-align:center;cursor:pointer;">
+                <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;">12h</div>
+                <div class="t-xs">Tomorrow morning</div>
+              </div>
+              <div style="border:1.5px solid var(--border);border-radius:var(--r-md);padding:16px;text-align:center;cursor:pointer;">
+                <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--g6);">24h</div>
+                <div class="t-xs">Tomorrow evening</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="margin-bottom:8px;">Confirm Snooze</button>
+            <button class="btn btn-ghost" style="margin:0;">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="annotations">
+    <div class="ann"><div class="ann-num">1</div><div class="ann-text"><b>Countdown timer</b> in detail view updates live. Creates urgency without alarming language.</div></div>
+    <div class="ann"><div class="ann-num">2</div><div class="ann-text"><b>CTA hierarchy:</b> Manage (primary filled) → Snooze (outlined) → Dismiss (ghost). Weight = intended behavior.</div></div>
+    <div class="ann"><div class="ann-num">3</div><div class="ann-text"><b>Bottom sheet</b> for snooze picker — doesn't navigate away. User stays in context.</div></div>
+    <div class="ann"><div class="ann-num">4</div><div class="ann-text"><b>Progress bar</b> in inbox item shows time urgency visually — 92% full = almost expired.</div></div>
+  </div>
+</div>
+<div class="section-sep"></div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 04 — SUBSCRIPTION DETECTION
+══════════════════════════════════════════ -->
+<div class="screen-block">
+  <div class="screen-label">
+    <span class="screen-index">SCREEN 04 / 08</span>
+    <span class="screen-name">Subscription Detection</span>
+    <span class="screen-desc">Auto-detected charges · Review flow · 3 decision paths</span>
+  </div>
+  <div class="phones-row">
+
+    <!-- Subs list -->
+    <div class="phone-col">
+      <span class="phone-col-label">Subscriptions Tab</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-title">Subscriptions</div>
+            <div class="ph-topbar-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <!-- Detected banner -->
+              <div style="background:var(--g8);border-radius:var(--r-lg);padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div style="flex:1;"><div style="font-size:12px;font-weight:700;color:white;">2 new charges detected</div><div style="font-size:9px;color:rgba(255,255,255,0.55);font-family:'DM Mono',monospace;">From InstaPay & Vodafone Cash</div></div>
+                <button class="btn btn-ghost btn-sm" style="color:white;border-color:rgba(255,255,255,0.3);height:30px;font-size:10px;">Review</button>
+              </div>
+
+              <!-- Summary row -->
+              <div class="card" style="padding:12px;">
+                <div class="row-sb">
+                  <div><div class="t-label">MONTHLY TOTAL</div><div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;">789 EGP</div></div>
+                  <div style="text-align:center;"><div class="t-label">ACTIVE</div><div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;">5</div></div>
+                  <div style="text-align:right;"><div class="t-label">NEXT BILL</div><div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;">Mar 13</div></div>
+                </div>
+              </div>
+
+              <div class="sec-title">ACTIVE</div>
+              <div class="sub-item"><div class="sub-logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div style="flex:1;"><div class="sub-name">Netflix</div><div class="sub-date">Renews Mar 13</div></div><div class="sub-amount">150 EGP</div></div>
+              <div class="sub-item"><div class="sub-logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div><div style="flex:1;"><div class="sub-name">Spotify</div><div class="sub-date">Renews Mar 18</div></div><div class="sub-amount">69 EGP</div></div>
+              <div class="sub-item"><div class="sub-logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div style="flex:1;"><div class="sub-name">Canva Pro</div><div class="sub-date">Renews Mar 20</div></div><div class="sub-amount">120 EGP</div></div>
+
+              <div class="sec-title" style="color:var(--text-sec);">NEEDS REVIEW</div>
+              <div class="sub-item detected"><div class="sub-logo" style="background:var(--g3);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div style="flex:1;"><div class="sub-name">Unknown Service</div><div class="sub-date">50 EGP · Vodafone Cash</div></div><span class="chip chip-warning" style="font-size:9px;">Review</span></div>
+            </div>
+          </div>
+          <div class="ph-bottomnav">
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="bni-label">Home</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><span class="bni-label">Expenses</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><span class="bni-label">Alerts</span></div>
+            <div class="bni active"><div class="bni-icon"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div><span class="bni-label">Subs</span><span class="bni-dot"></span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span class="bni-label">Profile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review sheet -->
+    <div class="phone-col">
+      <span class="phone-col-label">Review Unknown Charge</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+            <div class="ph-topbar-title">Review Charge</div>
+            <div style="width:32px;"></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <div class="card-dark" style="text-align:center;padding:20px;">
+                <div style="width:48px;height:48px;background:rgba(255,255,255,0.1);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+                <div class="t-label dark mb-4">UNKNOWN SERVICE</div>
+                <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:white;letter-spacing:-1px;">50 EGP</div>
+                <div style="font-size:10px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;margin-top:6px;">Monthly · Detected via Vodafone Cash</div>
+              </div>
+              <div class="sec-title">DETECTION HISTORY</div>
+              <div class="card" style="padding:10px;">
+                <div class="list-item"><div class="list-info"><div class="list-title">Feb 10, 2025</div><div class="list-sub">Vodafone Cash SMS</div></div><div class="list-amount out" style="font-size:12px;">−50 EGP</div></div>
+                <div class="list-item" style="border:none;"><div class="list-info"><div class="list-title">Jan 10, 2025</div><div class="list-sub">Vodafone Cash SMS</div></div><div class="list-amount out" style="font-size:12px;">−50 EGP</div></div>
+              </div>
+              <div class="sec-title">WHAT WOULD YOU LIKE TO DO?</div>
+              <button class="btn btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Keep & Track
+              </button>
+              <button class="btn btn-secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                Cancel Subscription
+              </button>
+              <button class="btn btn-ghost">Mark as Unknown — Review Later</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="annotations">
+    <div class="ann"><div class="ann-num">1</div><div class="ann-text"><b>Detection banner:</b> dark bg = maximum attention. Disappears after all detected items are reviewed.</div></div>
+    <div class="ann"><div class="ann-num">2</div><div class="ann-text"><b>Unknown items:</b> dashed border signals incomplete/needs action state clearly.</div></div>
+    <div class="ann"><div class="ann-num">3</div><div class="ann-text"><b>Source attribution:</b> "Vodafone Cash SMS" shown on every detected item — builds trust.</div></div>
+  </div>
+</div>
+<div class="section-sep"></div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 05 — ADD EXPENSE
+══════════════════════════════════════════ -->
+<div class="screen-block">
+  <div class="screen-label">
+    <span class="screen-index">SCREEN 05 / 08</span>
+    <span class="screen-name">Add Expense</span>
+    <span class="screen-desc">Manual entry · Smart category · Budget warning · Success</span>
+  </div>
+  <div class="phones-row">
+
+    <!-- Form -->
+    <div class="phone-col">
+      <span class="phone-col-label">Entry Form</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-back"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div class="ph-topbar-title">Add Expense</div>
+            <div class="ph-topbar-action">Save</div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <!-- Amount -->
+              <div class="amount-display">
+                <div class="amount-currency">EGYPTIAN POUND</div>
+                <div class="amount-value">320<span style="font-size:24px;color:var(--g4);">.00</span></div>
+                <div class="amount-hint">Tap to edit</div>
+              </div>
+              <div class="divider"></div>
+
+              <div class="sec-title">CATEGORY <span style="color:var(--g6);font-size:8px;">· AUTO-SUGGESTED: GROCERIES</span></div>
+              <div class="cat-grid">
+                <div class="cat-item selected">
+                  <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  <span class="cat-name">Groceries</span>
+                </div>
+                <div class="cat-item">
+                  <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                  <span class="cat-name">Food</span>
+                </div>
+                <div class="cat-item">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="cat-name">Transport</span>
+                </div>
+                <div class="cat-item">
+                  <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                  <span class="cat-name">Health</span>
+                </div>
+                <div class="cat-item">
+                  <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <span class="cat-name">Entertain</span>
+                </div>
+                <div class="cat-item">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                  <span class="cat-name">Other</span>
+                </div>
+                <div class="cat-item">
+                  <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                  <span class="cat-name">Housing</span>
+                </div>
+                <div class="cat-item">
+                  <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                  <span class="cat-name">Education</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">NOTE (OPTIONAL)</label>
+                <div class="input-field filled" style="height:44px;">Carrefour City Stars<span class="input-cursor"></span></div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">DATE</label>
+                <div class="input-field" style="justify-content:space-between;"><span>March 11, 2025</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              </div>
+              <button class="btn btn-primary">Save Expense</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget warning -->
+    <div class="phone-col">
+      <span class="phone-col-label">Budget Warning State</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-back"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div class="ph-topbar-title">Add Expense</div>
+            <div class="ph-topbar-action" style="color:var(--text-dis);">Save</div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <div class="amount-display">
+                <div class="amount-currency">EGYPTIAN POUND</div>
+                <div class="amount-value">500<span style="font-size:24px;color:var(--g4);">.00</span></div>
+              </div>
+              <div class="divider"></div>
+              <!-- Warning -->
+              <div style="background:var(--g2);border:1.5px solid var(--g4);border-left:4px solid var(--g8);border-radius:var(--r-lg);padding:14px;margin-bottom:12px;">
+                <div class="row gap-8 mb-8">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <div style="font-size:12px;font-weight:700;">Food budget at 87%</div>
+                </div>
+                <div class="progress-track mb-8"><div class="progress-fill" style="width:87%;background:var(--g7);"></div></div>
+                <div class="t-xs" style="color:var(--text-sec);">Adding 500 EGP will exceed your monthly food limit of 1,000 EGP. You've spent 870 EGP so far.</div>
+              </div>
+              <div class="sec-title">WHAT WOULD YOU LIKE TO DO?</div>
+              <button class="btn btn-primary">Save Anyway</button>
+              <button class="btn btn-secondary">Edit Amount</button>
+              <button class="btn btn-ghost">Increase Budget Limit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="annotations">
+    <div class="ann"><div class="ann-num">1</div><div class="ann-text"><b>Large amount display:</b> 44px Syne typeface — primary action, maximum prominence.</div></div>
+    <div class="ann"><div class="ann-num">2</div><div class="ann-text"><b>Auto-suggestion:</b> "Carrefour" typed in note → Groceries category pre-selected (ML-based).</div></div>
+    <div class="ann"><div class="ann-text b" style="color:rgba(255,255,255,0.6);"><b>3</b></div><div class="ann-text"><b>Warning fires in real-time</b> as amount is typed — before save, not after. Proactive by design.</div></div>
+  </div>
+</div>
+<div class="section-sep"></div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 06 — BUDGET GOAL
+══════════════════════════════════════════ -->
+<div class="screen-block">
+  <div class="screen-label">
+    <span class="screen-index">SCREEN 06 / 08</span>
+    <span class="screen-name">Budget Goals</span>
+    <span class="screen-desc">Goals overview · Create goal · Alert threshold · Celebration</span>
+  </div>
+  <div class="phones-row">
+
+    <!-- Goals overview -->
+    <div class="phone-col">
+      <span class="phone-col-label">Goals Overview</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-title">Budget Goals</div>
+            <div class="ph-topbar-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <!-- Month summary -->
+              <div class="card-dark" style="padding:14px;">
+                <div class="t-label dark mb-8">MARCH 2025</div>
+                <div class="row-sb">
+                  <div><div style="font-size:10px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;margin-bottom:2px;">BUDGET</div><div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white;">8,000</div></div>
+                  <div><div style="font-size:10px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;margin-bottom:2px;">SPENT</div><div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:rgba(255,255,255,0.75);">5,550</div></div>
+                  <div><div style="font-size:10px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;margin-bottom:2px;">LEFT</div><div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:rgba(255,255,255,0.75);">2,450</div></div>
+                </div>
+                <div style="margin-top:10px;">
+                  <div class="progress-track"><div class="progress-fill" style="width:69%;background:rgba(255,255,255,0.7);"></div></div>
+                  <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-top:4px;font-family:'DM Mono',monospace;">69% of monthly budget used</div>
+                </div>
+              </div>
+
+              <div class="sec-title">CATEGORY GOALS</div>
+
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-icon"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
+                  <div class="goal-meta"><div class="goal-name">Groceries</div><div class="goal-amounts">1,200 / 2,000 EGP</div></div>
+                  <div class="goal-pct">60%</div>
+                </div>
+                <div class="progress-track"><div class="progress-fill ok" style="width:60%;"></div></div>
+              </div>
+
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-icon"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+                  <div class="goal-meta"><div class="goal-name">Food & Dining</div><div class="goal-amounts">870 / 1,000 EGP</div></div>
+                  <div class="goal-pct" style="color:var(--g6);">87%</div>
+                </div>
+                <div class="progress-track"><div class="progress-fill warn" style="width:87%;"></div></div>
+                <div style="margin-top:6px;font-size:9px;font-family:'DM Mono',monospace;color:var(--g6);">⚠ Almost at limit</div>
+              </div>
+
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-icon"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                  <div class="goal-meta"><div class="goal-name">Transport</div><div class="goal-amounts">340 / 800 EGP</div></div>
+                  <div class="goal-pct">42%</div>
+                </div>
+                <div class="progress-track"><div class="progress-fill ok" style="width:42%;"></div></div>
+              </div>
+
+              <button class="btn btn-secondary" style="margin-top:4px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add New Goal
+              </button>
+            </div>
+          </div>
+          <div class="ph-bottomnav">
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="bni-label">Home</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><span class="bni-label">Expenses</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><span class="bni-label">Alerts</span></div>
+            <div class="bni active"><div class="bni-icon"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div><span class="bni-label">Goals</span><span class="bni-dot"></span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span class="bni-label">Profile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create goal -->
+    <div class="phone-col">
+      <span class="phone-col-label">Create New Goal</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+            <div class="ph-topbar-title">New Goal</div>
+            <div class="ph-topbar-action" style="color:var(--text-dis);">Save</div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <div class="input-group">
+                <label class="input-label">CATEGORY</label>
+                <div class="input-field" style="justify-content:space-between;"><span style="color:var(--text-dis);">Select category...</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">MONTHLY LIMIT (EGP)</label>
+                <div class="input-field focused">
+                  <span style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;">1,000</span>
+                  <span class="input-cursor"></span>
+                </div>
+              </div>
+              <div class="sec-title">ALERT THRESHOLDS</div>
+              <div class="card" style="padding:12px;">
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <div style="font-size:12px;font-weight:600;">Warn at 80%</div>
+                    <div class="t-xs">Alert when 800 EGP is spent</div>
+                  </div>
+                  <div class="toggle-track"></div>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <div style="font-size:12px;font-weight:600;">Warn at 100%</div>
+                    <div class="t-xs">Alert when limit is reached</div>
+                  </div>
+                  <div class="toggle-track"></div>
+                </div>
+              </div>
+              <div class="sec-title">PREVIEW</div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-icon"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+                  <div class="goal-meta"><div class="goal-name">New Category</div><div class="goal-amounts">0 / 1,000 EGP</div></div>
+                  <div class="goal-pct">0%</div>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:0%;"></div></div>
+              </div>
+              <button class="btn btn-primary">Create Goal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="annotations">
+    <div class="ann"><div class="ann-num">1</div><div class="ann-text"><b>Color coding:</b> 0–60% = strong fill, 60–80% = medium fill, 80%+ = lighter fill. Grayscale weight = urgency.</div></div>
+    <div class="ann"><div class="ann-num">2</div><div class="ann-text"><b>Live preview</b> in Create Goal shows how the goal card will look before saving.</div></div>
+    <div class="ann"><div class="ann-num">3</div><div class="ann-text"><b>Celebration state:</b> fired at month-end if under budget — confetti + streak counter screen.</div></div>
+  </div>
+</div>
+<div class="section-sep"></div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 07 — HEALTH SCORE
+══════════════════════════════════════════ -->
+<div class="screen-block">
+  <div class="screen-label">
+    <span class="screen-index">SCREEN 07 / 08</span>
+    <span class="screen-name">Financial Health Score</span>
+    <span class="screen-desc">Score ring · 4-factor breakdown · Score-range tips · History chart</span>
+  </div>
+  <div class="phones-row">
+
+    <div class="phone-col">
+      <span class="phone-col-label">Score Screen</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-title">Financial Health</div>
+            <div class="ph-topbar-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <!-- Score hero -->
+              <div class="card" style="padding:24px 16px;text-align:center;">
+                <div class="score-ring-wrap">
+                  <div class="score-ring">
+                    <div class="score-ring-inner">
+                      <div class="score-val">74</div>
+                      <div class="score-max">/100</div>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="chip chip-fill" style="font-size:11px;padding:4px 12px;">Good</span>
+                  </div>
+                  <div class="t-xs">+6 points from last month</div>
+                </div>
+              </div>
+
+              <!-- History chart placeholder -->
+              <div class="card" style="padding:14px;">
+                <div class="sec-title" style="margin:0 0 10px;">6-MONTH TREND</div>
+                <div style="height:52px;position:relative;display:flex;align-items:flex-end;gap:4px;">
+                  <div style="flex:1;background:var(--g4);border-radius:3px 3px 0 0;height:50%;"></div>
+                  <div style="flex:1;background:var(--g4);border-radius:3px 3px 0 0;height:58%;"></div>
+                  <div style="flex:1;background:var(--g4);border-radius:3px 3px 0 0;height:52%;"></div>
+                  <div style="flex:1;background:var(--g5);border-radius:3px 3px 0 0;height:62%;"></div>
+                  <div style="flex:1;background:var(--g6);border-radius:3px 3px 0 0;height:70%;"></div>
+                  <div style="flex:1;background:var(--g8);border-radius:3px 3px 0 0;height:74%;border:2px solid var(--g8);"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:4px;">
+                  <span class="t-xs">Oct</span><span class="t-xs">Nov</span><span class="t-xs">Dec</span><span class="t-xs">Jan</span><span class="t-xs">Feb</span><span class="t-xs" style="color:var(--g8);font-weight:600;">Mar</span>
+                </div>
+              </div>
+
+              <!-- Breakdown -->
+              <div class="sec-title">SCORE BREAKDOWN</div>
+              <div class="card" style="padding:14px;">
+                <div class="factor"><div class="factor-label">Spending</div><div class="factor-bar"><div class="factor-bar-fill" style="width:80%;"></div></div><div class="factor-score">80</div></div>
+                <div class="factor"><div class="factor-label">Subscriptions</div><div class="factor-bar"><div class="factor-bar-fill" style="width:65%;background:var(--g6);"></div></div><div class="factor-score">65</div></div>
+                <div class="factor"><div class="factor-label">Bill Timeliness</div><div class="factor-bar"><div class="factor-bar-fill" style="width:90%;"></div></div><div class="factor-score">90</div></div>
+                <div class="factor" style="margin:0;"><div class="factor-label">Budget Goals</div><div class="factor-bar"><div class="factor-bar-fill" style="width:62%;background:var(--g6);"></div></div><div class="factor-score">62</div></div>
+              </div>
+
+              <!-- Tips -->
+              <div class="sec-title">IMPROVEMENT TIPS</div>
+              <div class="tip-card">
+                <div class="tip-card-title">Review 2 untracked subscriptions</div>
+                <div class="tip-card-sub">Could improve your score by +8 points</div>
+                <div class="tip-card-action">Go to Subscriptions <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+              </div>
+              <div class="tip-card">
+                <div class="tip-card-title">Food budget at 87% — stay under limit</div>
+                <div class="tip-card-sub">Budget adherence is your weakest factor</div>
+                <div class="tip-card-action">View Budget Goals <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="ph-bottomnav">
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="bni-label">Home</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><span class="bni-label">Expenses</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><span class="bni-label">Alerts</span></div>
+            <div class="bni"><div class="bni-icon"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div><span class="bni-label">Subs</span></div>
+            <div class="bni active"><div class="bni-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span class="bni-label">Health</span><span class="bni-dot"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="annotations">
+    <div class="ann"><div class="ann-num">1</div><div class="ann-text"><b>Score ring</b> animates from 0 on load (1s ease-out). Border thickness = weight/importance.</div></div>
+    <div class="ann"><div class="ann-num">2</div><div class="ann-text"><b>Bar chart:</b> current month bar is darkest — visual recency emphasis.</div></div>
+    <div class="ann"><div class="ann-num">3</div><div class="ann-text"><b>Tip cards deep-link</b> directly into the relevant flow. Every tip is immediately actionable.</div></div>
+  </div>
+</div>
+<div class="section-sep"></div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 08 — LINK WALLET
+══════════════════════════════════════════ -->
+<div class="screen-block">
+  <div class="screen-label">
+    <span class="screen-index">SCREEN 08 / 08</span>
+    <span class="screen-name">Link Wallet</span>
+    <span class="screen-desc">InstaPay · Vodafone Cash · Privacy consent · Sync · Linked state</span>
+  </div>
+  <div class="phones-row">
+
+    <!-- Select wallet -->
+    <div class="phone-col">
+      <span class="phone-col-label">Select Wallet</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+            <div class="ph-topbar-title">Link Wallet</div>
+            <div style="width:32px;"></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <div class="t-heading t-h4 mb-4">Connect your wallet</div>
+              <div class="t-small mb-20" style="color:var(--text-sec);">We read only SMS notifications — we never access your account or store credentials.</div>
+
+              <div class="wallet-item selected">
+                <div class="wallet-logo"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                <div class="wallet-info"><div class="wallet-name">InstaPay</div><div class="wallet-desc">Bank & mobile transfers</div></div>
+                <div>
+                  <span class="chip chip-dark" style="font-size:9px;">Recommended</span>
+                </div>
+              </div>
+
+              <div class="wallet-item">
+                <div class="wallet-logo"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                <div class="wallet-info"><div class="wallet-name">Vodafone Cash</div><div class="wallet-desc">Mobile wallet</div></div>
+                <span class="chip chip-outline">Link</span>
+              </div>
+
+              <div class="wallet-item">
+                <div class="wallet-logo"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+                <div class="wallet-info"><div class="wallet-name">Manual Entry</div><div class="wallet-desc">Enter transactions yourself</div></div>
+                <span class="chip chip-fill">Always on</span>
+              </div>
+
+              <button class="btn btn-primary" style="margin-top:12px;">Continue with InstaPay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy consent -->
+    <div class="phone-col">
+      <span class="phone-col-label">Privacy Consent</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+            <div class="ph-topbar-title">Permission</div>
+            <div style="width:32px;"></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <div style="text-align:center;padding:20px 0 16px;">
+                <div style="width:64px;height:64px;background:var(--g8);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                </div>
+                <div class="t-heading t-h4 mb-8">Before we connect</div>
+                <div class="t-small" style="color:var(--text-sec);max-width:230px;margin:0 auto;line-height:1.6;">Here's exactly what Budgetly will and won't do with your data.</div>
+              </div>
+
+              <div class="privacy-box">
+                <div style="font-size:10px;font-weight:700;margin-bottom:8px;font-family:'DM Mono',monospace;letter-spacing:0.5px;">WHAT WE DO</div>
+                <div class="privacy-row yes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Read incoming SMS from Vodafone Cash & InstaPay</span>
+                </div>
+                <div class="privacy-row yes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Extract transaction amount and merchant name</span>
+                </div>
+                <div class="privacy-row yes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Store data locally on your device only</span>
+                </div>
+                <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+                <div style="font-size:10px;font-weight:700;margin-bottom:8px;font-family:'DM Mono',monospace;letter-spacing:0.5px;">WHAT WE NEVER DO</div>
+                <div class="privacy-row no">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <span>Access your wallet account or login</span>
+                </div>
+                <div class="privacy-row no">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <span>Read personal messages or other apps</span>
+                </div>
+                <div class="privacy-row no">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <span>Share your data with any third parties</span>
+                </div>
+              </div>
+
+              <div class="toggle-row" style="padding:12px 0;">
+                <div class="toggle-info">
+                  <div style="font-size:13px;font-weight:600;">Allow SMS reading</div>
+                  <div class="t-xs">Required to detect transactions</div>
+                </div>
+                <div class="toggle-track"></div>
+              </div>
+
+              <button class="btn btn-primary">I Understand — Continue</button>
+              <button class="btn btn-ghost">Use Manual Entry Instead</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Linked success state -->
+    <div class="phone-col">
+      <span class="phone-col-label">Linked — Success State</span>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="ph-status"><span class="ph-time">9:41</span><div class="ph-icons"><span style="font-size:12px;font-weight:600;">100%</span></div></div>
+          <div class="ph-topbar">
+            <div class="ph-topbar-title">Linked Wallets</div>
+            <div class="ph-topbar-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-scroll">
+              <!-- Linked wallet -->
+              <div class="wallet-item" style="border-color:var(--g7);background:var(--fill-xlt);">
+                <div class="wallet-logo" style="background:var(--g8);"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                <div class="wallet-info">
+                  <div class="wallet-name">InstaPay</div>
+                  <div class="wallet-desc">Last sync: Today 9:30 AM</div>
+                  <div style="font-size:9px;color:var(--text-dis);font-family:'DM Mono',monospace;margin-top:2px;">142 transactions imported</div>
+                </div>
+                <div>
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--g8);display:inline-block;margin-right:4px;"></div>
+                  <span style="font-size:10px;font-weight:600;color:var(--g7);font-family:'DM Mono',monospace;">Linked</span>
+                </div>
+              </div>
+
+              <!-- Not linked -->
+              <div class="wallet-item">
+                <div class="wallet-logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#888" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                <div class="wallet-info">
+                  <div class="wallet-name">Vodafone Cash</div>
+                  <div class="wallet-desc">Not connected yet</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" style="height:30px;font-size:10px;">Link</button>
+              </div>
+
+              <!-- Manual -->
+              <div class="wallet-item">
+                <div class="wallet-logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#888" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+                <div class="wallet-info">
+                  <div class="wallet-name">Manual Entry</div>
+                  <div class="wallet-desc">22 manually added</div>
+                </div>
+                <span class="chip chip-fill">Active</span>
+              </div>
+
+              <!-- Sync info -->
+              <div style="background:var(--fill-xlt);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;margin-top:8px;">
+                <div class="row gap-8 mb-8">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                  <span style="font-size:11px;font-weight:600;">Sync Settings</span>
+                </div>
+                <div class="toggle-row" style="padding:8px 0;">
+                  <div class="toggle-info"><div style="font-size:11px;">Auto-sync in background</div></div>
+                  <div class="toggle-track"></div>
+                </div>
+                <div class="toggle-row" style="padding:8px 0;border:none;">
+                  <div class="toggle-info"><div style="font-size:11px;">Notify on new detection</div></div>
+                  <div class="toggle-track"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="annotations">
+    <div class="ann"><div class="ann-num">1</div><div class="ann-text"><b>Privacy consent</b> is mandatory — cannot skip when linking. User must actively toggle + tap continue.</div></div>
+    <div class="ann"><div class="ann-num">2</div><div class="ann-text"><b>DO / NEVER DO list</b> with clear icons — most critical trust UI for Egyptian market.</div></div>
+    <div class="ann"><div class="ann-num">3</div><div class="ann-text"><b>Linked state</b> shows live status dot + last sync time + transaction count — confirms connection is working.</div></div>
+    <div class="ann"><div class="ann-num">4</div><div class="ann-text"><b>Manual entry</b> always visible as fallback — no user is ever blocked if they deny SMS permission.</div></div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<div style="max-width:1100px;margin:0 auto;padding-top:32px;border-top:1px solid var(--g3);display:flex;justify-content:space-between;align-items:center;">
+  <div>
+    <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;">Budgetly</div>
+    <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dis);margin-top:3px;">MED FIDELITY WIREFRAMES · ROLE 6 · UX TEAM · 2025</div>
+  </div>
+  <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dis);text-align:right;">
+    <div>8 SCREENS · MOBILE · GRAYSCALE</div>
+    <div style="margin-top:2px;">EGYPT & MENA · 8PX GRID · SYNE + DM SANS</div>
+  </div>
+</div>
+
+</body>
+</html>
